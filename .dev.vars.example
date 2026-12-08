@@ -1,0 +1,2 @@
+# Đổi tên file này thành .dev.vars khi chạy thử trên máy (npx wrangler dev). KHÔNG đưa .dev.vars lên GitHub.
+ADMIN_TOKEN=doi-thanh-ma-cua-ban

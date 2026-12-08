@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakUp - Giáo viên</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🧑‍🏫 SpeakUp · Trang giáo viên</h1><a href="/" style="color:#fff">← Về trang học sinh</a></header>
+<div class="admin-wrap">
+  <section class="card">
+    <div class="row">
+      <input id="token" type="password" placeholder="Mã giáo viên (ADMIN_TOKEN)" style="padding:8px;border:1px solid #c5d0e0;border-radius:8px;min-width:260px">
+      <button id="btnLogin" class="primary">Đăng nhập</button>
+      <span id="msg" class="hint"></span>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tabs" id="tabs">
+      <button data-tab="summary" class="active">Tổng quan</button>
+      <button data-tab="review">Duyệt bài AI</button>
+      <button data-tab="attempts">Bài chấm của học sinh</button>
+      <button data-tab="generate">Tạo bài ngay</button>
+    </div>
+
+    <section class="card" id="tab-summary"></section>
+
+    <section class="card" id="tab-review" hidden>
+      <div class="row">
+        <label>Hiển thị
+          <select id="reviewStatus">
+            <option value="approved">Đang hiện cho học sinh (AI tạo)</option>
+            <option value="pending">Chờ duyệt</option>
+            <option value="rejected">Đã ẩn</option>
+          </select>
+        </label>
+        <button id="btnReviewLoad">Tải danh sách</button>
+      </div>
+      <p class="hint">Hãy kiểm tra câu hỏi, bài mẫu và phiên âm IPA. Bấm “Duyệt” để bỏ cảnh báo “chưa duyệt”, “Ẩn” để gỡ bài khỏi học sinh.</p>
+      <div id="reviewList"></div>
+    </section>
+
+    <section class="card" id="tab-attempts" hidden>
+      <div class="row">
+        <input id="fClass" placeholder="Lọc theo mã lớp" style="padding:7px;border:1px solid #c5d0e0;border-radius:8px">
+        <input id="fStudent" placeholder="Lọc theo tên" style="padding:7px;border:1px solid #c5d0e0;border-radius:8px">
+        <button id="btnAttempts">Tải</button>
+        <button id="btnExport">⬇ Xuất CSV (Excel)</button>
+      </div>
+      <div id="attemptList" style="overflow:auto"></div>
+      <div id="attemptDetail"></div>
+    </section>
+
+    <section class="card" id="tab-generate" hidden>
+      <p>Nhờ AI viết thêm bài ngay (mỗi lần 1 tổ hợp). Bỏ trống để hệ thống tự chọn tổ hợp đang thiếu bài nhất.</p>
+      <div class="row">
+        <select id="gGrade"><option value="">Lớp: tự chọn</option><option>10</option><option>11</option><option>12</option></select>
+        <select id="gCefr"><option value="">Trình độ: tự chọn</option><option>A2</option><option>B1</option><option>B2</option></select>
+        <select id="gTheme"><option value="">Chủ đề: tự chọn</option><option>Family</option><option>Society</option><option>Environment</option><option>The World</option><option>Entertainment</option><option>Culture</option><option>Heritage</option></select>
+        <select id="gModule"><option value="">Dạng bài: tự chọn</option><option value="presentation">presentation</option><option value="debate">debate</option><option value="academic">academic</option><option value="everyday">everyday</option></select>
+        <select id="gCount"><option>1</option><option selected>2</option><option>3</option></select>
+        <button id="btnGen" class="primary">✨ Tạo bài</button>
+      </div>
+      <pre id="genOut" class="sample" style="margin-top:10px"></pre>
+    </section>
+  </div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

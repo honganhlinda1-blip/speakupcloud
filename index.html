@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakUp - Luyện nói tiếng Anh THPT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎤 SpeakUp <small>Luyện nói tiếng Anh lớp 10-11-12</small></h1>
+  <div class="header-right">
+    <div class="id-box">
+      <input id="student" placeholder="Tên / biệt danh" maxlength="30" autocomplete="off">
+      <input id="classCode" placeholder="Mã lớp" maxlength="12" autocomplete="off">
+    </div>
+    <span id="stats" class="stats"></span>
+    <span id="status" class="badge">Đang kiểm tra…</span>
+  </div>
+</header>
+
+<section class="controls">
+  <label>Lớp
+    <select id="grade"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+  </label>
+  <label>Trình độ <select id="cefr"></select></label>
+  <label>Chủ đề
+    <select id="theme">
+      <option>Family</option><option>Society</option><option>Environment</option><option>The World</option>
+      <option>Entertainment</option><option>Culture</option><option>Heritage</option>
+    </select>
+  </label>
+  <label>Dạng bài
+    <select id="module">
+      <option value="presentation">Thuyết trình dự án</option>
+      <option value="debate">Tranh biện</option>
+      <option value="academic">Giao tiếp học thuật</option>
+      <option value="everyday">Giao tiếp hằng ngày</option>
+    </select>
+  </label>
+  <button id="btnNew" class="primary">🔀 Câu hỏi mới</button>
+</section>
+
+<div id="notice" class="notice" hidden></div>
+
+<main class="grid">
+  <div class="col">
+    <section class="card" id="taskCard">
+      <div id="taskMeta" class="meta"></div>
+      <h2 id="taskQuestion">Nhập tên, chọn lớp và chủ đề rồi bấm “Câu hỏi mới”.</h2>
+      <p id="taskVi" class="vi"></p>
+      <div id="taskExtra"></div>
+      <details><summary>💬 Gợi ý câu mở đầu</summary><ul id="starters"></ul></details>
+      <details open><summary>📚 Từ vựng (bấm 🔊 để nghe)</summary><ul id="vocab" class="vocab"></ul></details>
+      <details><summary>👀 Xem bài nói mẫu</summary><p id="sample" class="sample"></p><button id="btnSampleSpeak">🔊 Nghe bài mẫu</button></details>
+      <details><summary>❓ Câu hỏi mở rộng</summary><ul id="followups"></ul></details>
+    </section>
+
+    <section class="card" id="speakCard">
+      <h3>🎙️ Nói của bạn</h3>
+      <div class="row">
+        <button id="btnMic" class="mic">🎤 Bắt đầu nói</button>
+        <span id="timer" class="timer">⏱ --:--</span>
+        <span id="micHint" class="hint"></span>
+      </div>
+      <textarea id="transcript" rows="5" placeholder="Lời bạn nói sẽ hiện ở đây. Bạn cũng có thể gõ trực tiếp nếu máy không có micro."></textarea>
+      <div class="row">
+        <button id="btnGrade" class="primary">📝 Chấm điểm &amp; nhận xét</button>
+        <button id="btnSend">💬 Gửi cho Coach</button>
+        <button id="btnClear" class="ghost">Xóa</button>
+      </div>
+    </section>
+
+    <section class="card result" id="resultCard" hidden></section>
+
+    <section class="card" id="shadowCard">
+      <h3>🔁 Luyện phát âm: nghe rồi nhắc lại</h3>
+      <p id="pronFocus" class="hint"></p>
+      <div id="shadow"></div>
+      <p class="hint">Màu xanh: máy nghe đúng từ. Màu đỏ: từ thiếu hoặc nghe sai. Điểm đọc trung bình của bài này sẽ được tính vào mục Phát âm khi bạn bấm “Chấm điểm”.</p>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card chat">
+      <div class="row between">
+        <h3>🤖 Coach AI</h3>
+        <label class="inline"><input type="checkbox" id="ttsOn" checked> Đọc to câu trả lời</label>
+      </div>
+      <div class="row">
+        <button id="btnStart" class="primary">▶ Bắt đầu buổi luyện với Coach</button>
+        <button id="btnReset" class="ghost">Làm mới hội thoại</button>
+      </div>
+      <div id="messages" class="messages"></div>
+    </section>
+
+    <section class="card" id="progressCard">
+      <div class="row between"><h3>📈 Tiến bộ của tôi</h3><button id="btnProgress" class="ghost">Làm mới</button></div>
+      <div id="progress" class="small">Nhập tên và bấm “Làm mới” để xem lịch sử chấm điểm.</div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Điểm và nhận xét do AI hỗ trợ, chỉ mang tính tham khảo (đặc biệt phần phát âm và phiên âm IPA). Hãy hỏi giáo viên khi chưa chắc chắn.
+  Hệ thống lưu tên/biệt danh, mã lớp, nội dung bài nói dạng chữ và điểm; không lưu âm thanh. Nên dùng Chrome hoặc Edge để nhận giọng nói.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "speakup",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Thư mục giao diện web (HTML/CSS/JS). Chỉ các đường dẫn /api/* chạy qua Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Workers AI (chấm điểm, Coach, tự sinh bài)
+  "ai": { "binding": "AI" },
+
+  // Cơ sở dữ liệu D1. Sau khi chạy "npx wrangler d1 create speakup-db",
+  // dán database_id vào đây (nếu Wrangler chưa tự thêm giúp bạn).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "speakup-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+
+  // Tự động bổ sung bài mới: chạy mỗi 3 giờ (giờ UTC)
+  "triggers": { "crons": ["0 */3 * * *"] },
+
+  "vars": {
+    // Model chat/chấm điểm/sinh bài (model phải hỗ trợ JSON mode để chấm và sinh bài)
+    "MODEL_CHAT": "@cf/meta/llama-3.1-8b-instruct",
+    "MODEL_JSON": "@cf/meta/llama-3.1-8b-instruct",
+
+    // true: bài AI tạo hiện ngay cho học sinh (có nhãn "chưa duyệt"). false: chờ giáo viên duyệt.
+    "AUTO_PUBLISH": "true",
+    // Mỗi tổ hợp (lớp-trình độ-chủ đề-dạng bài) có đủ bao nhiêu bài thì ngừng tự sinh
+    "TARGET_PER_COMBO": "6",
+    // Số bài sinh mỗi lần chạy tự động
+    "GEN_PER_RUN": "2",
+    // Giới hạn số lần gọi AI (chat + chấm) mỗi học sinh mỗi ngày
+    "DAILY_STUDENT_LIMIT": "40",
+    // Danh sách mã lớp được phép, ví dụ "10A1,10A2,11B". Để trống = ai cũng dùng được.
+    "CLASS_CODES": ""
+  }
+}
