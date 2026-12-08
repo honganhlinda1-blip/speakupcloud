@@ -29,8 +29,8 @@
 
   "vars": {
     // Model chat/chấm điểm/sinh bài (model phải hỗ trợ JSON mode để chấm và sinh bài)
-    "MODEL_CHAT": "@cf/meta/llama-3.1-8b-instruct",
-    "MODEL_JSON": "@cf/meta/llama-3.1-8b-instruct",
+    "MODEL_CHAT": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "MODEL_JSON": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
 
     // true: bài AI tạo hiện ngay cho học sinh (có nhãn "chưa duyệt"). false: chờ giáo viên duyệt.
     "AUTO_PUBLISH": "true",
